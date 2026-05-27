@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T's Treats | Sweet Moments, Made Just For You 🍭</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Quicksand for playful yet professional rounded typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        candyPink: '#FF85A2',
+                        candyPurple: '#B39DDB',
+                        candyBlue: '#A0E7E5',
+                        candyYellow: '#FFEE75',
+                        candyMint: '#B2F7EF',
+                        candyDark: '#2D2327'
+                    },
+                    boxShadow: {
+                        'gummy': '0 8px 0px 0px rgba(255, 133, 162, 0.3)',
+                        'gummy-purple': '0 8px 0px 0px rgba(179, 157, 219, 0.3)',
+                        'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Floating candy animations */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+        }
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-15deg); }
+        }
+        .animate-float-1 { animation: float-slow 6s ease-in-out infinite; }
+        .animate-float-2 { animation: float-delayed 8s ease-in-out infinite 1s; }
+        .animate-float-3 { animation: float-slow 7s ease-in-out infinite 2s; }
+        
+        /* Custom scrollbar to match the sweet aesthetic */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #FFF5F7; }
+        ::-webkit-scrollbar-thumb { background: #FF85A2; border-radius: 10px; border: 2px solid #FFF5F7; }
+    </style>
+</head>
+<body class="bg-[#FFFDF9] text-candyDark antialiased font-sans overflow-x-hidden">
+
+    <!-- Floating Mobile Action Button -->
+    <a href="#order-form" class="fixed bottom-6 right-6 z-50 md:hidden bg-candyPink text-white font-bold px-6 py-4 rounded-full shadow-lg flex items-center gap-2 hover:scale-105 transition-transform active:scale-95">
+        <span class="animate-bounce">🍭</span> Order Now
+    </a>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-pink-100/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="text-3xl group-hover:rotate-12 transition-transform duration-300">🍭</span>
+                <span class="text-2xl font-bold tracking-tight text-candyDark">
+                    T’s <span class="text-candyPink">Treats</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-lg">
+                <a href="#about" class="hover:text-candyPink transition-colors">Our Story</a>
+                <a href="#menu" class="hover:text-candyPink transition-colors">The Sweet Menu</a>
+                <a href="#offers" class="hover:text-candyPink transition-colors">Special Bundles</a>
+                <a href="#gallery" class="hover:text-candyPink transition-colors">Gallery</a>
+                <a href="#testimonials" class="hover:text-candyPink transition-colors">Reviews</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-2 text-xl hover:text-candyPink transition-colors">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-candyPink text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <a href="#order-form" class="hidden sm:inline-block bg-candyMint hover:bg-[#9eece3] text-candyDark font-bold px-6 py-2.5 rounded-full border-2 border-candyDark/10 transition-all hover:-translate-y-0.5">
+                    Order Box 📦
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center bg-gradient-to-b from-[#FFF5F7] via-[#FCEFF9] to-[#FFFDF9] overflow-hidden px-4">
+        <!-- Floating Candy Background Elements -->
+        <div class="absolute top-20 left-10 text-5xl opacity-20 animate-float-1 pointer-events-none hidden md:block">🍬</div>
+        <div class="absolute bottom-20 left-20 text-6xl opacity-20 animate-float-2 pointer-events-none hidden md:block">🍩</div>
+        <div class="absolute top-32 right-16 text-5xl opacity-20 animate-float-3 pointer-events-none hidden md:block">🍭</div>
+        <div class="absolute bottom-16 right-32 text-6xl opacity-20 animate-float-1 pointer-events-none hidden md:block">🍫</div>
+        <div class="absolute top-1/2 left-1/3 text-4xl opacity-10 animate-float-2 pointer-events-none hidden md:block">✨</div>
+
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <!-- Loyalty Pop Tag -->
+            <div class="inline-flex items-center gap-2 bg-white border border-pink-200 text-candyPink px-4 py-1.5 rounded-full text-sm font-bold shadow-sm mb-6 animate-pulse">
+                <i class="fa-solid fa-star text-candyYellow"></i> Sweet Reward: Buy 5 boxes, get 1 free!
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                Welcome to <br class="sm:hidden">
+                <span class="bg-gradient-to-r from-candyPink via-candyPurple to-candyPink bg-clip-text text-transparent">T’s Treats 🍭</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-600 font-medium mb-10 max-w-2xl mx-auto">
+                Sweet moments, made just for you. Explore handcrafted confections designed to make your day a little brighter.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto bg-candyPink hover:bg-[#ff6b8f] text-white font-bold text-lg px-8 py-4 rounded-full transition-all transform hover:-translate-y-1 shadow-gummy text-center">
+                    Shop Treats 🍬
+                </a>
+                <a href="#order-form" class="w-full sm:w-auto bg-white border-2 border-candyPurple text-candyPurple hover:bg-candyPurple/5 font-bold text-lg px-8 py-4 rounded-full transition-all transform hover:-translate-y-1 text-center">
+                    Order Now Custom
+                </a>
+            </div>
+        </div>
+
+        <!-- Wavy Bottom Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[50px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V128H0V0C26.9,2.77,55.4,5.92,83.9,8.51,141.43,13.7,200.78,21.95,2Existing321.39,56.44Z" class="fill-[#FFFDF9]"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Visual Display -->
+            <div class="relative bg-gradient-to-tr from-candyMint to-candyBlue rounded-3xl p-8 min-h-[400px] flex items-center justify-center overflow-hidden shadow-soft">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_20%,transparent_20%)] [background-size:20px_20px]"></div>
+                <div class="text-center z-10">
+                    <span class="text-9xl block mb-4 animate-float-1">👩‍🍳</span>
+                    <span class="inline-block bg-white/80 backdrop-blur-sm text-candyDark font-bold px-6 py-2 rounded-full border border-white">Handcrafted Happiness</span>
+                </div>
+            </div>
+
+            <!-- Narrative Content -->
+            <div class="space-y-6">
+                <div class="inline-block bg-pink-100 text-candyPink font-bold px-4 py-1 rounded-full text-sm">
+                    Our Story
+                </div>
+                <h2 class="text-4xl font-bold tracking-tight text-candyDark">
+                    Spreading sweetness, one bite at a time.
+                </h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    At T’s Treats, we believe that candy isn’t just a sugar rush—it’s an experience, a memory, and a small moment of pure joy. Every selection in our shop is sourced and packed with love to make sure it delivers maximum happiness.
+                </p>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    From timeless gourmet chocolates to classic melt-in-your-mouth gummies, we craft custom boxes and curated mixes designed to satisfy your specific cravings.
+                </p>
+                <div class="pt-4">
+                    <a href="#menu" class="inline-flex items-center gap-2 text-candyPink font-bold text-lg hover:gap-4 transition-all">
+                        Explore our sweet collections <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products / Treats Menu Section -->
+    <section id="menu" class="py-24 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5FF] to-[#FFFDF9]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold mb-4">The Sweet Menu 🍬</h2>
+                <p class="text-gray-600 text-lg">Pick and choose your favorites. Add them straight to your inquiry basket!</p>
+            </div>
+
+            <!-- Product Category Sections Grid -->
+            <div class="space-y-16">
+                
+                <!-- Category: Gummies & Chewy -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-purple-100 pb-2 text-candyDark">
+                        <span class="text-xl">🐻</span> Gummies & Chewy Sweets
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Product Item 1 -->
+                        <div class="bg-white rounded-2xl border border-pink-100/60 overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between">
+    
+                            <!-- Product Image -->
+                            <div class="p-6 bg-gradient-to-b from-pink-50/50 to-white flex justify-center items-center min-h-[160px]">
+                                <img src="1.jpeg" alt="Themed Party Packs" class="w-28 h-28 object-cover rounded-xl shadow-md">
+                            </div>
+                        
+                            <div class="p-6 pt-2">
+                                <h4 class="font-bold text-lg mb-1">Themed Party Packs</h4>
+                                <p class="text-sm text-gray-500 mb-4">Assorted themed party packs customised according to your theme</p>
+                        
+                                <div class="flex items-center justify-between mt-auto">
+                                    <span class="text-xl font-bold text-candyPink">R45.00</span>
+                                    <button onclick="addToCart('Themed Party Packs', 45.00)" class="bg-candyPink hover:bg-[#ff6b8f] text-white px-4 py-2 rounded-full font-bold text-sm shadow-gummy transition-all active:translate-y-1 active:shadow-none">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Item 2 -->
+                        <div class="bg-white rounded-2xl border border-pink-100/60 overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between">
+                            <div class="p-6 bg-gradient-to-b from-pink-50/50 to-white flex justify-center items-center min-h-[160px]">
+                                <img src="5.jpeg" alt="Themed Party Packs" class="w-28 h-28 object-cover rounded-xl shadow-md">
+                            </div>
+                            <div class="p-6 pt-2">
+                                <h4 class="font-bold text-lg mb-1">Candy Cups</h4>
+                                <p class="text-sm text-gray-500 mb-4">Pop up this cup for a flavourful & gummy adventure!.</p>
+                                <div class="flex items-center justify-between mt-auto">
+                                    <span class="text-xl font-bold text-candyPink">R38.00</span>
+                                    <button onclick="addToCart('Candy Cups', 38.00)" class="bg-candyPink hover:bg-[#ff6b8f] text-white px-4 py-2 rounded-full font-bold text-sm shadow-gummy transition-all active:translate-y-1 active:shadow-none">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Chocolates -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-purple-100 pb-2 text-candyDark">
+                        <span class="text-xl">🍫</span> Chocolates & Bars
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Product Item 3 -->
+                        <div class="bg-white rounded-2xl border border-pink-100/60 overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between">
+                            <div class="p-6 bg-gradient-to-b from-amber-50/50 to-white flex justify-center items-center min-h-[160px] text-6xl">
+                                🍯
+                            </div>
+                            <div class="p-6 pt-2">
+                                <h4 class="font-bold text-lg mb-1">Honeycomb Gold Bar</h4>
+                                <p class="text-sm text-gray-500 mb-4">Rich milk chocolate filled with crunchy premium honeycomb chunks.</p>
+                                <div class="flex items-center justify-between mt-auto">
+                                    <span class="text-xl font-bold text-candyPink">R65.00</span>
+                                    <button onclick="addToCart('Honeycomb Gold Bar', 65.00)" class="bg-candyPink hover:bg-[#ff6b8f] text-white px-4 py-2 rounded-full font-bold text-sm shadow-gummy transition-all active:translate-y-1 active:shadow-none">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Custom Sweet Boxes -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-purple-100 pb-2 text-candyDark">
+                        <span class="text-xl">🎁</span> Custom Curated Sweet Boxes
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Product Item 4 -->
+                        <div id="offers" class="bg-white rounded-2xl border-2 border-candyPurple overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between relative">
+                            <span class="absolute top-4 right-4 bg-candyPurple text-white text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">Top Seller</span>
+                            <div class="p-8 bg-gradient-to-b from-purple-50 to-white flex justify-center items-center min-h-[180px] text-7xl">
+                                🥳
+                            </div>
+                            <div class="p-6 pt-2">
+                                <h4 class="font-bold text-xl mb-1">The Ultimate Party Mix Box</h4>
+                                <p class="text-sm text-gray-500 mb-4">A magnificent, customized assortment of gummies, sour strings, marshies, and luxury hard candies perfect for any celebration.</p>
+                                <div class="flex items-center justify-between mt-auto">
+                                    <span class="text-2xl font-bold text-candyDark">R220.00</span>
+                                    <button onclick="addToCart('Ultimate Party Mix Box', 220.00)" class="bg-candyPurple hover:bg-[#9575CD] text-white px-5 py-2.5 rounded-full font-bold text-sm shadow-gummy-purple transition-all active:translate-y-1 active:shadow-none">
+                                        + Add Box
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Item 5 -->
+                        <div class="bg-white rounded-2xl border-2 border-candyMint overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between relative">
+                            <span class="absolute top-4 right-4 bg-candyDark text-white text-xs uppercase font-extrabold px-3 py-1 rounded-full tracking-wider">Kids Favorite</span>
+                            <div class="p-8 bg-gradient-to-b from-emerald-50 to-white flex justify-center items-center min-h-[180px] text-7xl">
+                                🚀
+                            </div>
+                            <div class="p-6 pt-2">
+                                <h4 class="font-bold text-xl mb-1">Kids Surprise Pack</h4>
+                                <p class="text-sm text-gray-500 mb-4">Loaded with novelty pops, fizzers, colorful popsicles, and interactive candy toys guaranteed to put a massive smile on their faces.</p>
+                                <div class="flex items-center justify-between mt-auto">
+                                    <span class="text-2xl font-bold text-candyDark">R145.00</span>
+                                    <button onclick="addToCart('Kids Surprise Pack', 145.00)" class="bg-candyPink hover:bg-[#ff6b8f] text-white px-5 py-2.5 rounded-full font-bold text-sm shadow-gummy transition-all active:translate-y-1 active:shadow-none">
+                                        + Add Pack
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Gallery Section -->
+    <section id="gallery" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-candyPink font-bold uppercase tracking-wider text-sm block mb-2">@TsTreatsZA</span>
+            <h2 class="text-4xl font-bold">Behind the Sweetness ✨</h2>
+        </div>
+        
+        <!-- Grid layout with sweet interactive zoom effects -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="group relative aspect-square bg-candyPink/10 rounded-2xl overflow-hidden shadow-soft">
+                <div class="absolute inset-0 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform duration-300">🍯</div>
+                <div class="absolute inset-0 bg-candyDark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-sm">Pure Joy</div>
+            </div>
+            <div class="group relative aspect-square bg-candyPurple/10 rounded-2xl overflow-hidden shadow-soft">
+                <div class="absolute inset-0 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform duration-300">🍭</div>
+                <div class="absolute inset-0 bg-candyDark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-sm">Handcrafted Pops</div>
+            </div>
+            <div class="group relative aspect-square bg-candyMint/10 rounded-2xl overflow-hidden shadow-soft">
+                <div class="absolute inset-0 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform duration-300">🎁</div>
+                <div class="absolute inset-0 bg-candyDark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-sm">Perfect Curations</div>
+            </div>
+            <div class="group relative aspect-square bg-candyYellow/10 rounded-2xl overflow-hidden shadow-soft">
+                <div class="absolute inset-0 flex items-center justify-center text-5xl group-hover:scale-110 transition-transform duration-300">✨</div>
+                <div class="absolute inset-0 bg-candyDark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-sm">Magic Experiences</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-[#FFF5F7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16">Loved by Sweet Lovers 🥰</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft border border-pink-100 relative">
+                    <span class="text-4xl absolute -top-5 left-6 bg-white px-2">⭐</span>
+                    <p class="text-gray-600 mb-6 italic pt-2">
+                        "The customized sweet box from T’s Treats was the absolute highlight of my sister's birthday! Fresh, colorful, and beautifully packed."
+                    </p>
+                    <div class="font-bold text-candyDark">
+                        Sarah M. <span class="text-xs font-normal text-gray-400 block">Bloemfontein</span>
+                    </div>
+                </div>
+                <!-- Review Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft border border-pink-100 relative">
+                    <span class="text-4xl absolute -top-5 left-6 bg-white px-2">🌈</span>
+                    <p class="text-gray-600 mb-6 italic pt-2">
+                        "Unicorn Dream Gummies are completely addicting! Delivery was super fast, and the packaging looks beautifully luxurious yet totally fun."
+                    </p>
+                    <div class="font-bold text-candyDark">
+                        David K. <span class="text-xs font-normal text-gray-400 block">Sandton</span>
+                    </div>
+                </div>
+                <!-- Review Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft border border-pink-100 relative">
+                    <span class="text-4xl absolute -top-5 left-6 bg-white px-2">🍭</span>
+                    <p class="text-gray-600 mb-6 italic pt-2">
+                        "Such an amazing level of professionalism. Ordering via WhatsApp was streamlined, and the presentation was pure luxury artwork!"
+                    </p>
+                    <div class="font-bold text-candyDark">
+                        Naledi Z. <span class="text-xs font-normal text-gray-400 block">Pretoria</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order / Checkout Form Section -->
+    <section id="order-form" class="py-24 max-w-3xl mx-auto px-4">
+        <div class="bg-white rounded-3xl border border-pink-100 shadow-xl p-8 md:p-12">
+            <div class="text-center mb-10">
+                <span class="text-4xl">🛒</span>
+                <h2 class="text-3xl font-bold mt-2 mb-2">Place Your Sweet Order</h2>
+                <p class="text-gray-500">Fill out your details below, and we'll instantly confirm your order details and delivery schedule.</p>
+            </div>
+
+            <form action="https://formsubmit.co/support1@payafrika.co.za" method="POST" class="space-y-6">
+                <!-- Anti-Spam Hidden Field -->
+                <input type="hidden" name="_captcha" value="false">
+                <!-- Redirect destination after successful submit -->
+                <input type="hidden" name="_next" value="window.location.href">
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-candyDark mb-2">Your Name *</label>
+                        <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-candyPink focus:ring-2 focus:ring-candyPink/20 transition-all bg-gray-50/50">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-candyDark mb-2">Contact Number *</label>
+                        <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-candyPink focus:ring-2 focus:ring-candyPink/20 transition-all bg-gray-50/50">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-candyDark mb-2">Delivery Address *</label>
+                    <textarea name="address" rows="3" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-candyPink focus:ring-2 focus:ring-candyPink/20 transition-all bg-gray-50/50" placeholder="Street name, suburb, city, postal code"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-candyDark mb-2">Selected Treats & Quantities</label>
+                    <textarea id="form-selected-items" name="selected_treats" rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-candyPink focus:ring-2 focus:ring-candyPink/20 transition-all bg-gray-50/50" placeholder="Add items from the menu above or list specific custom requests here..."></textarea>
+                </div>
+
+                <!-- Custom Submit Action Button -->
+                <button type="submit" class="w-full bg-candyPink hover:bg-[#ff6b8f] text-white font-bold text-lg py-4 rounded-xl transition-all transform hover:-translate-y-0.5 shadow-gummy text-center">
+                    Place Sweet Order 🌟
+                </button>
+            </form>
+            
+            <!-- Quick WhatsApp Alternative Checkout Link -->
+            <div class="mt-6 text-center">
+                <span class="text-sm text-gray-400 block mb-2">Or order instantly via message:</span>
+                <a href="https://wa.me/27123456789?text=Hi%20Ts%20Treats!%20I%20would%20like%20to%20order%20some%20sweets." target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold px-6 py-2.5 rounded-full hover:bg-[#20ba5a] transition-colors shadow-sm text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-Out Shopping Cart Drawer Grid Layout -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-pink-100">
+        <div class="p-6 border-b border-pink-100 flex items-center justify-between bg-[#FFF5F7]">
+            <h3 class="text-xl font-bold text-candyDark flex items-center gap-2">
+                <span>🧺</span> Your Treats Basket
+            </h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-candyDark p-2 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items Area Dynamic Content -->
+        <div id="cart-items-container" class="p-6 flex-1 overflow-y-auto space-y-4">
+            <p class="text-gray-400 text-center py-8">Your basket is currently empty. Add treats to get started! 🍭</p>
+        </div>
+
+        <!-- Checkout Trigger Footer -->
+        <div class="p-6 border-t border-pink-100 bg-gray-50 space-y-4">
+            <div class="flex justify-between items-center font-bold text-lg">
+                <span>Total:</span>
+                <span id="cart-total-price" class="text-candyPink">R0.00</span>
+            </div>
+            <button onclick="sendCartToForm()" class="w-full bg-candyPurple hover:bg-[#9575CD] text-white font-bold py-3 rounded-xl transition-all shadow-gummy-purple text-center">
+                Review & Confirm Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Background Dim Layer for Active Drawer State Menu -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-candyDark/20 z-40 hidden backdrop-blur-xs"></div>
+
+    <!-- Main Footer Information Canvas -->
+    <footer class="bg-gradient-to-b from-[#FFFDF9] to-[#FCEFF9] border-t border-pink-100/60 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <div class="space-y-2">
+                <h3 class="text-2xl font-bold tracking-tight">T’s Treats</h3>
+                <p class="text-candyPink font-medium text-lg italic">“Spreading sweetness one bite at a time 🍬”</p>
+            </div>
+
+            <!-- Social Ecosystem Shortcuts -->
+            <div class="flex items-center justify-center gap-6 text-2xl">
+                <a href="#" class="w-12 h-12 rounded-full bg-white text-candyPink hover:bg-candyPink hover:text-white transition-all shadow-sm flex items-center justify-center border border-pink-100">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-white text-candyPink hover:bg-candyPink hover:text-white transition-all shadow-sm flex items-center justify-center border border-pink-100">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+
+            <div class="text-xs text-gray-400 border-t border-pink-100/50 pt-8">
+                &copy; 2026 T’s Treats. Crafted with pure sweetness. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frontend Basket System Architecture Script -->
+    <script>
+        let basket = [];
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            drawer.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function addToCart(name, price) {
+            const existingItem = basket.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                basket.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('cart-count');
+            const totalDisplay = document.getElementById('cart-total-price');
+            
+            if (basket.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">Your basket is currently empty. Add treats to get started! 🍭</p>';
+                countBadge.innerText = '0';
+                totalDisplay.innerText = 'R0.00';
+                return;
+            }
+
+            let totalItems = 0;
+            let totalPrice = 0;
+            container.innerHTML = '';
+
+            basket.forEach((item, index) => {
+                totalItems += item.qty;
+                totalPrice += (item.price * item.qty);
+
+                container.innerHTML += `
+                    <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-pink-50 shadow-sm">
+                        <div>
+                            <h5 class="font-bold text-sm text-candyDark">${item.name}</h5>
+                            <span class="text-xs text-gray-400 block">R${item.price.toFixed(2)} each</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold bg-pink-50 text-candyPink px-2.5 py-1 rounded-md">x${item.qty}</span>
+                            <button onclick="removeFromBasket(${index})" class="text-gray-300 hover:text-red-400 text-sm p-1">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            countBadge.innerText = totalItems;
+            totalDisplay.innerText = `R${totalPrice.toFixed(2)}`;
+        }
+
+        function removeFromBasket(index) {
+            basket.splice(index, 1);
+            updateCartUI();
+        }
+
+        function sendCartToForm() {
+            if (basket.length === 0) {
+                alert('Please add some delicious treats to your basket first!');
+                return;
+            }
+            
+            const textarea = document.getElementById('form-selected-items');
+            let textValue = 'I would like to order the following treats:\n\n';
+            let total = 0;
+
+            basket.forEach(item => {
+                textValue += `- ${item.name} (Quantity: ${item.qty}) [R${(item.price * item.qty).toFixed(2)}]\n`;
+                total += (item.price * item.qty);
+            });
+
+            textValue += `\nEstimated Cart Value: R${total.toFixed(2)}`;
+            textarea.value = textValue;
+            
+            toggleCart();
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
